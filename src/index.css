@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Reem+Kufi:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif-cinzel: "Cinzel", serif;
+  --font-sans-montserrat: "Montserrat", sans-serif;
+  --font-arabic-kufi: "Reem Kufi", sans-serif;
+}

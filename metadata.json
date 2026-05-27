@@ -1,0 +1,6 @@
+{
+  "name": "Eid Mubarak 3D Greeting",
+  "description": "A cinematic 3D animated greeting webpage celebrating Eid Mubarak with dynamic celestial animation, ambient synth-music, and elegant custom typography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
