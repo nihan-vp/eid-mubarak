@@ -1325,50 +1325,7 @@ export default function EidMubarak3D() {
         </div>
 
         {/* HUD INTERCHANGE CONTROLS */}
-        <div className="flex items-center gap-4 pointer-events-auto">
-          
-          {/* Preset Customizers */}
-          <div className="flex items-center gap-1.5 p-1 bg-black/40 backdrop-blur-md rounded-full border border-white/5 shadow-inner">
-            {(['royal', 'mystic', 'emerald'] as ThemePreset[]).map((preset) => (
-              <button
-                key={preset}
-                onClick={() => setTheme(preset)}
-                className={`group relative flex items-center justify-center w-7 h-7 rounded-full cursor-pointer transition-all duration-300 ${
-                  theme === preset 
-                    ? 'bg-gradient-to-br from-amber-400 to-amber-600 scale-100 shadow-lg text-black font-semibold' 
-                    : 'bg-transparent text-white/50 hover:bg-white/5 hover:text-white'
-                }`}
-                title={`Atmosphere Preset: ${preset}`}
-              >
-                {preset === 'royal' && <Moon className="w-3.5 h-3.5" />}
-                {preset === 'mystic' && <Orbit className="w-3.5 h-3.5 animate-spin-slow" />}
-                {preset === 'emerald' && <Sparkles className="w-3.5 h-3.5" />}
-              </button>
-            ))}
-          </div>
-
-          {/* Sound Synthesizer toggler */}
-          <button
-            onClick={handleToggleSound}
-            className={`flex items-center justify-center h-9 gap-2 px-3.5 rounded-full cursor-pointer transition-all border duration-300 ${
-              isPlayingSound 
-                ? 'bg-amber-400/15 border-amber-400/40 text-amber-300' 
-                : 'bg-black/30 border-white/5 text-white/60 hover:border-white/20 hover:text-white'
-            }`}
-          >
-            {isPlayingSound ? (
-              <>
-                <Volume2 className="w-4 h-4 animate-bounce" />
-                <span className="text-xs font-sans-montserrat tracking-wider font-semibold uppercase text-[10px] hidden sm:inline">Pad Active</span>
-              </>
-            ) : (
-              <>
-                <VolumeX className="w-4 h-4" />
-                <span className="text-xs font-sans-montserrat tracking-wider uppercase text-[10px] hidden sm:inline">Sound Off</span>
-              </>
-            )}
-          </button>
-        </div>
+        {/* Only Personalize Greeting button remains as requested */}
       </header>
 
       {/* LUSH GRAPHICS: rotating geometrical Islamic Mandala pattern behind the text */}
@@ -1607,7 +1564,6 @@ export default function EidMubarak3D() {
 
               {/* Body */}
               <div className="space-y-6">
-                
                 {/* Name field */}
                 <div className="space-y-2">
                   <label className="block text-[9px] uppercase font-sans-montserrat tracking-[0.2em] text-white/60 font-semibold text-left">
@@ -1733,33 +1689,7 @@ export default function EidMubarak3D() {
       </AnimatePresence>
 
       {/* AUTOPLAY AUDIO PERMISSION DIALOG OVERLAY (FADES OUT INSTANTLY UPON WORKSPACE CLICKS) */}
-      <AnimatePresence>
-        {!hasClickedOnce && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.6 }}
-            className="absolute bottom-6 right-6 z-40 max-w-sm select-auto pointer-events-auto"
-          >
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-black/75 backdrop-blur-xl border border-amber-500/30 shadow-[0_12px_36px_rgba(4,2,8,0.6)]">
-              <div className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-amber-500/10 text-amber-400">
-                <Volume2 className="w-5 h-5 animate-pulse" />
-              </div>
-              <div className="flex flex-col flex-1 leading-tight text-left">
-                <h4 className="text-xs font-semibold tracking-wider font-sans-montserrat text-amber-200">ENABLE AMBIENT</h4>
-                <p className="text-[10px] text-white/50 mt-1 font-sans-montserrat tracking-wide">Fusing soft chimes & majestic synth pad landscape</p>
-              </div>
-              <button 
-                onClick={handleToggleSound}
-                className="px-3.5 py-1.5 rounded-xl text-[10px] font-sans-montserrat text-black bg-gradient-to-br from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 transition-colors uppercase font-bold cursor-pointer"
-              >
-                Listen
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Ambient sound permission dialog removed as only personalize greeting button should remain */}
     </div>
   );
 }
